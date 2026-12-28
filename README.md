@@ -1,7 +1,7 @@
 # Terminal website
 
 A first-person walk through the train. Plain HTML, CSS and JavaScript, no build step.
-
+Live Web: https://arshiyaa8.github.io/terminal-game-website/
 ## Changing things
 
 - **Links:** open `settings.js` and paste the itch.io page, the trailer id and screenshot file names. Buttons appear by themselves.
