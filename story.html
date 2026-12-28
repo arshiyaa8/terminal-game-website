@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="live">
+<head>
+<meta charset="utf-8">
+<title>Story | Terminal</title>
+<meta name="claude:search" content="Story page of Terminal, a 2D horror escape game. Seen in first person from inside a train carriage. The carriage stretches and closes in as your heart rate climbs, then you learn about the map, the exit and the bad endings.">
+<meta name="description" content="You have anxiety, and three carriages between you and the way out.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="story">
+<canvas id="view" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="vitals" aria-hidden="true"><canvas id="pulse" width="420" height="72"></canvas><b id="bpm">88 BPM</b><i id="mood">CALM</i></div>
+  <div class="objective"><span>CURRENT OBJECTIVE</span><p id="goal"></p><div class="bar"><i id="bar"></i></div></div>
+  <div class="phone" aria-hidden="true"><span>SIGNAL: NO SERVICE</span><span class="battery">BATTERY: 78%</span><b id="clock">02:17 AM</b><span>19 DEC 2026</span></div>
+</header>
+
+<main aria-live="polite">
+  <section class="stop" data-goal="Reach the far door" data-next="Walk on">
+    <div class="plate">
+      <h1>Three carriages. One way off.</h1>
+      <p>Each carriage is shut at the far end. The only way forward is to solve what's inside it. The only way out is past the last door.</p>
+    </div>
+  </section>
+  <section class="stop panic" data-goal="Breathe. Keep walking." data-next="Keep walking">
+    <div class="plate">
+      <h2>The door was closer than that.</h2>
+      <p>When the panic climbs, the carriage gets longer and the walls come in. The train hasn't changed. It only feels that way, and you still have to walk it.</p>
+    </div>
+  </section>
+  <section class="stop" data-goal="Find the pieces of the map" data-next="Walk on">
+    <div class="plate">
+      <h2>There's a map, in pieces.</h2>
+      <p>The last piece is in Carriage 3. Somebody has written one word across it, in letters big enough to read from the door.</p>
+    </div>
+  </section>
+  <section class="stop right" data-goal="Stop the train" data-next="Go to the door">
+    <div class="plate">
+      <h2>You can miss your stop.</h2>
+      <p>The train won't stop unless you make it. Use the wrong tool and you never get off. Take too long and the station goes past the window. Both of those are endings.</p>
+    </div>
+  </section>
+  <section class="stop door" data-goal="Open the door" data-next="Open the door">
+    <div class="plate">
+      <h2>Carriage 2</h2>
+      <p>How it plays. The controls, the bag, and where to hide.</p>
+    </div>
+  </section>
+</main>
+
+<div class="act">
+  <button id="back" type="button">Back</button>
+  <button id="go" type="button"><kbd aria-hidden="true"></kbd><span>Walk on</span></button>
+</div>
+<p id="hint"></p>
+
+<div class="foot" aria-hidden="true"></div>
+<nav class="line" aria-label="Pages"><a href="index.html" data-go>Home</a><a href="story.html" data-go aria-current="page">Story</a><a href="play.html" data-go>How it plays</a><a href="art.html" data-go>The art</a><a href="get-off.html" data-go>Get off</a><i aria-hidden="true"></i></nav>
+<button id="motion" type="button" aria-pressed="false">Motion is on</button>
+
+<div id="load" role="status">Terminal<div class="bar"><i></i></div></div>
+<dialog id="show"><button type="button">Close</button><div></div></dialog>
+
+<script src="js/settings.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/seats.js"></script>
+<script src="js/world.js"></script>
+<script src="js/views.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

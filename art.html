@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="live">
+<head>
+<meta charset="utf-8">
+<title>The art | Terminal</title>
+<meta name="claude:search" content="Art page of Terminal, a 2D horror escape game. The first-person carriage folds back into the flat drawings it is made of, which slide apart into a back wall, seats and rails, and a black foreground.">
+<meta name="description" content="The carriage of Terminal, pulled apart into the drawings it is made from.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="art">
+<canvas id="view" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="vitals" aria-hidden="true"><canvas id="pulse" width="420" height="72"></canvas><b id="bpm">88 BPM</b><i id="mood">CALM</i></div>
+  <div class="objective"><span>CURRENT OBJECTIVE</span><p id="goal"></p><div class="bar"><i id="bar"></i></div></div>
+  <div class="phone" aria-hidden="true"><span>SIGNAL: NO SERVICE</span><span class="battery">BATTERY: 78%</span><b id="clock">02:17 AM</b><span>19 DEC 2026</span></div>
+</header>
+
+<main aria-live="polite">
+  <section class="stop" data-goal="Look around you" data-next="Take it apart">
+    <div class="plate">
+      <h1>We drew all of this.</h1>
+      <p>The walls, the seats, the straps, the door at the end. This room is folded out of the same flat drawings the game uses.</p>
+    </div>
+  </section>
+  <section class="stop" data-goal="Take it apart" data-next="Put it back">
+    <div class="plate">
+      <h2>One carriage, three drawings.</h2>
+      <p>A back wall. Seats and rails. Black shapes hanging close to your face. In the game the front ones slide past faster, and that's what makes the carriage feel deep.</p>
+    </div>
+    <span class="tag" data-at="0,1500,-6"><b>Back wall</b></span><span class="tag" data-at="1,960,560" data-tall="1,700,560"><b>Seats and rails</b></span><span class="tag" data-at="2,1780,640" data-tall="2,215,760"><b>Foreground</b></span>
+  </section>
+  <section class="stop" data-goal="Look closer" data-next="Look up">
+    <div class="plate">
+      <h2>There's a red mark on this door.</h2>
+      <p>Somebody put it there.</p>
+    </div>
+  </section>
+  <section class="stop door" data-goal="Open the last door" data-next="Open the door">
+    <div class="plate">
+      <h2>The way out</h2>
+      <p>One more carriage, and one more door. That's the one that lets you off.</p>
+    </div>
+  </section>
+</main>
+
+<div class="act">
+  <button id="back" type="button">Back</button>
+  <button id="go" type="button"><kbd aria-hidden="true"></kbd><span>Walk on</span></button>
+</div>
+<p id="hint"></p>
+
+<div class="foot" aria-hidden="true"></div>
+<nav class="line" aria-label="Pages"><a href="index.html" data-go>Home</a><a href="story.html" data-go>Story</a><a href="play.html" data-go>How it plays</a><a href="art.html" data-go aria-current="page">The art</a><a href="get-off.html" data-go>Get off</a><i aria-hidden="true"></i></nav>
+<button id="motion" type="button" aria-pressed="false">Motion is on</button>
+
+<div id="load" role="status">Terminal<div class="bar"><i></i></div></div>
+<dialog id="show"><button type="button">Close</button><div></div></dialog>
+
+<script src="js/settings.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/seats.js"></script>
+<script src="js/world.js"></script>
+<script src="js/views.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="live">
+<head>
+<meta charset="utf-8">
+<title>Terminal, a horror escape game</title>
+<meta name="claude:search" content="Home page of Terminal, a 2D horror escape game set on a train at night. You stand inside the carriage in first person, with the title painted on the wall, and walk forward one step at a time by scrolling, swiping or pressing E.">
+<meta name="description" content="Terminal is a 2D horror escape game. It is 2:17 in the morning, there is no signal, and the way out is three carriages ahead.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<canvas id="view" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="vitals" aria-hidden="true"><canvas id="pulse" width="420" height="72"></canvas><b id="bpm">88 BPM</b><i id="mood">CALM</i></div>
+  <div class="objective"><span>CURRENT OBJECTIVE</span><p id="goal"></p><div class="bar"><i id="bar"></i></div></div>
+  <div class="phone" aria-hidden="true"><span>SIGNAL: NO SERVICE</span><span class="battery">BATTERY: 78%</span><b id="clock">02:17 AM</b><span>19 DEC 2026</span></div>
+</header>
+
+<main aria-live="polite">
+  <section class="stop first wide" data-goal="Find a way through the carriage" data-next="Look around">
+    <div class="plate">
+      <h1><span class="sr">Terminal. </span>You have to get off this train.</h1>
+      <p>Terminal is a 2D horror escape game. It's 2:17 in the morning, there's no signal, and the way out is three carriages ahead.</p>
+      <div class="row"><span class="soon" data-play>Coming to itch.io</span></div>
+    </div>
+  </section>
+  <section class="stop" data-goal="Stay calm" data-next="Walk on">
+    <div class="plate">
+      <h2>You're the one on board.</h2>
+      <p>In this game you have anxiety, and a train at night is the worst place for it. Keep walking, and keep an eye on your heart rate. It's in the top left.</p>
+    </div>
+  </section>
+  <section class="stop right" data-goal="Search the carriage" data-next="Go to the door">
+    <div class="plate">
+      <h2>What you do</h2>
+      <p>Search each carriage. Work out what's stopping you. Open the door at the end. Then do it again in the next one, with less room to think.</p>
+      <dl class="facts"><div><dt>Type</dt><dd>2D side-scrolling horror</dd></div><div><dt>Players</dt><dd>One</dd></div><div><dt>Made in</dt><dd>Unity</dd></div></dl>
+      <div class="row" data-extras></div>
+    </div>
+  </section>
+  <section class="stop door" data-goal="Open the door" data-next="Open the door">
+    <div class="plate">
+      <h2>Carriage 1</h2>
+      <p>The story. Where you are, what's wrong, and what happens if you miss your stop.</p>
+    </div>
+  </section>
+</main>
+
+<div class="act">
+  <button id="back" type="button">Back</button>
+  <button id="go" type="button"><kbd aria-hidden="true"></kbd><span>Walk on</span></button>
+</div>
+<p id="hint"></p>
+
+<div class="foot" aria-hidden="true"></div>
+<nav class="line" aria-label="Pages"><a href="index.html" data-go aria-current="page">Home</a><a href="story.html" data-go>Story</a><a href="play.html" data-go>How it plays</a><a href="art.html" data-go>The art</a><a href="get-off.html" data-go>Get off</a><i aria-hidden="true"></i></nav>
+<button id="motion" type="button" aria-pressed="false">Motion is on</button>
+
+<div id="load" role="status">Terminal<div class="bar"><i></i></div></div>
+<dialog id="show"><button type="button">Close</button><div></div></dialog>
+
+<script src="js/settings.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/seats.js"></script>
+<script src="js/world.js"></script>
+<script src="js/views.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

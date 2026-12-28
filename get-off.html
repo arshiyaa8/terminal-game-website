@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="live">
+<head>
+<meta charset="utf-8">
+<title>Get off | Terminal</title>
+<meta name="claude:search" content="Last page of the Terminal game website. In first person you reach the last door, step off the train, look back at it and watch it leave. Then where to play the game and who made it.">
+<meta name="description" content="The last carriage. Get off the train, and see who made Terminal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="off">
+<canvas id="view" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="vitals" aria-hidden="true"><canvas id="pulse" width="420" height="72"></canvas><b id="bpm">88 BPM</b><i id="mood">CALM</i></div>
+  <div class="objective"><span>CURRENT OBJECTIVE</span><p id="goal"></p><div class="bar"><i id="bar"></i></div></div>
+  <div class="phone" aria-hidden="true"><span>SIGNAL: NO SERVICE</span><span class="battery">BATTERY: 78%</span><b id="clock">02:17 AM</b><span>19 DEC 2026</span></div>
+</header>
+
+<main aria-live="polite">
+  <section class="stop" data-goal="Get to the last door" data-next="Walk on">
+    <div class="plate">
+      <h1>The last carriage.</h1>
+      <p>The train has stopped. For once, nothing is moving.</p>
+    </div>
+  </section>
+  <section class="stop door" data-goal="Open the last door" data-next="Pull it open">
+    <div class="plate">
+      <h2>It doesn't want to open.</h2>
+      <p>Pull harder.</p>
+    </div>
+  </section>
+  <section class="stop" data-goal="Get off the train" data-next="Let it go">
+    <div class="plate">
+      <h2>You're off.</h2>
+      <p>That was only the website. The game won't let you off this easily.</p>
+      <div class="row"><span class="soon" data-play>Coming to itch.io</span><span class="row" data-extras></span></div>
+    </div>
+  </section>
+  <section class="stop" data-goal="You made it" data-next="Get back on">
+    <div class="plate">
+      <h2>Made by</h2>
+      <ul class="team"><li>Kritika Naagar</li><li>Saksham</li><li>Kushagra Garg</li><li>Nupur</li><li>Usaid</li><li>Arshiya Agarwal</li></ul>
+      <p>Terminal is still being made, in Unity.</p>
+      <div class="row"><span class="soon" data-play>Coming to itch.io</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="act">
+  <button id="back" type="button">Back</button>
+  <button id="go" type="button"><kbd aria-hidden="true"></kbd><span>Walk on</span></button>
+</div>
+<p id="hint"></p>
+
+<div class="foot" aria-hidden="true"></div>
+<nav class="line" aria-label="Pages"><a href="index.html" data-go>Home</a><a href="story.html" data-go>Story</a><a href="play.html" data-go>How it plays</a><a href="art.html" data-go>The art</a><a href="get-off.html" data-go aria-current="page">Get off</a><i aria-hidden="true"></i></nav>
+<button id="motion" type="button" aria-pressed="false">Motion is on</button>
+
+<div id="load" role="status">Terminal<div class="bar"><i></i></div></div>
+<dialog id="show"><button type="button">Close</button><div></div></dialog>
+
+<script src="js/settings.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/seats.js"></script>
+<script src="js/world.js"></script>
+<script src="js/views.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
