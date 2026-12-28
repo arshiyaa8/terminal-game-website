@@ -133,7 +133,7 @@ const Site = (() => {
   function open(kind) {
     const d = $('#show'), box = $('div', d); box.replaceChildren(); box.className = kind;
     if (kind === 'trailer') { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + SITE.trailer; f.title = 'Terminal trailer'; f.allow = 'fullscreen'; box.append(f); }
-    else SITE.screenshots.forEach(s => { const i = new Image(); i.src = 'art/' + s; i.alt = 'Screenshot from Terminal'; box.append(i); });
+    else SITE.screenshots.forEach(s => { const i = new Image(); i.src = '' + s; i.alt = 'Screenshot from Terminal'; box.append(i); });
     d.showModal(); d.onclose = () => box.replaceChildren();
   }
   // the bag: two slots, the same rule as Inventory.cs

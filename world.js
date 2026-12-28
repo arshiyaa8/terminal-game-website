@@ -14,7 +14,7 @@ const World = (() => {
   const FILES = ['wall', 'floor', 'ceiling', 'seats', 'cutouts', 'front', 'sign', 'swag', 'cables', 'chain'], tex = {};
   function load(onProgress) {
     let n = 0; const l = new T.TextureLoader();
-    return Promise.all(FILES.map(f => new Promise(ok => { const done = () => { onProgress(++n / FILES.length); ok(); }; const t = tex[f] = l.load('art/' + f + '.webp', done, undefined, done); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; t.wrapS = t.wrapT = T.RepeatWrapping; })));
+    return Promise.all(FILES.map(f => new Promise(ok => { const done = () => { onProgress(++n / FILES.length); ok(); }; const t = tex[f] = l.load('' + f + '.webp', done, undefined, done); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; t.wrapS = t.wrapT = T.RepeatWrapping; })));
   }
   const lit = (map, o = {}) => new T.MeshLambertMaterial({ map: tex[map], dithering: true, ...o });
   function shade(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; return t; }
@@ -148,7 +148,7 @@ const World = (() => {
       if (img.width) { g.globalCompositeOperation = 'destination-out'; g.drawImage(img, 0, 90, 2048, 463); g.globalAlpha = .7; g.save(); g.scale(-1, -1); g.drawImage(img, -2048, -330, 2048, 330); g.restore(); g.globalAlpha = 1; }
       t.needsUpdate = true;
     };
-    img.onload = img.onerror = () => document.fonts.load('900 60px "Sofia Sans Extra Condensed"', 'TERMINAL').then(draw, draw); img.src = 'art/stains.webp';
+    img.onload = img.onerror = () => document.fonts.load('900 60px "Sofia Sans Extra Condensed"', 'TERMINAL').then(draw, draw); img.src = 'stains.webp';
     const q = mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ map: t, transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .16 }), 1); q.position.set(-HW + 3, 372 + h / 2, -729); q.rotation.y = Math.PI / 2; return q;
   }
   const titleWidth = () => Math.min(1420, .86 * W / H * (W / H < .95 ? 1640 : 1050));
